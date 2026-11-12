@@ -93,7 +93,7 @@ When no terminal prompt is available (Claude Code runs mesh7 without one), the c
 ```
 Approval required (id: d9a80d29) for filesystem.write_file, valid 299s.
 Ask the user to approve it, with one of:
-  mesh approve d9a80d29        (terminal)
+  mesh7 approve d9a80d29        (terminal)
   the Approvals page of flux7-console
   POST /approvals/d9a80d29/approve on the mesh HTTP port
 Once approved, call filesystem.write_file again with the same arguments: the approved call runs once.
@@ -125,23 +125,23 @@ approval.resolve {id, decision} → approve or deny (supervisor agents only)
 
 ```bash
 # List pending
-mesh pending
+mesh7 pending
 
 # Approve (prefix match)
-mesh approve a1b2c3d4
+mesh7 approve a1b2c3d4
 
 # Approve, and stop being asked about this exact tool for an hour.
 # The grant records this approval as its origin (see "Chain of authority").
-mesh approve a1b2c3d4 --grant 1h
+mesh7 approve a1b2c3d4 --grant 1h
 
 # Same, widening the grant beyond the single tool (deliberate)
-mesh approve a1b2c3d4 --grant 1h --tools "filesystem.write_*"
+mesh7 approve a1b2c3d4 --grant 1h --tools "filesystem.write_*"
 
 # Deny
-mesh deny a1b2c3d4
+mesh7 deny a1b2c3d4
 
 # Watch (live updates): [a]pprove, [g]rant, [d]eny, [s]kip
-mesh watch
+mesh7 watch
 ```
 
 In `watch`, `[g]` approves and opens a grant in one keystroke. Its duration comes
@@ -194,7 +194,7 @@ curl -X POST http://localhost:9090/grants -d '{
 }'
 ```
 
-`mesh approve <id> --grant <duration>` and `[g]` in `watch` fill both fields on
+`mesh7 approve <id> --grant <duration>` and `[g]` in `watch` fill both fields on
 their own; nobody copies an ID by hand. Every call the grant later waves through
 then carries `grant_id` and `parent_trace_id`, and the chain is walkable:
 
@@ -229,7 +229,7 @@ grant.revoke  {id: "abc123"}                            (supervisor agents only)
 `grant.create` and `grant.revoke` are operator-only, like `approval.*`: only an
 agent matching `supervisor.supervisor_agents` sees or calls them. Otherwise an
 agent could grant itself a bypass of its own `human_approval` gate. Everyone
-else creates grants with the CLI (`mesh approve --grant`) or the HTTP API.
+else creates grants with the CLI (`mesh7 approve --grant`) or the HTTP API.
 
 ### HTTP API
 

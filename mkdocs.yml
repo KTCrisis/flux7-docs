@@ -48,6 +48,7 @@ nav:
   - flux7-mesh:
     - Overview: mesh7/index.md
     - Configuration: mesh7/configuration.md
+    - Changing Upstreams: mesh7/upstreams.md
     - Agent Security: mesh7/security.md
     - Writing Policies: mesh7/writing-policies.md
     - Tool Classification: mesh7/tool-classification.md

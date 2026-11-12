@@ -208,7 +208,7 @@ rules:
 rm policies/temp.yaml
 ```
 
-Hot-reload covers policies and rate limits only. Changes to MCP servers, CLI tools, or OpenAPI specs require a restart.
+The same watcher follows `mcp_servers`: a server removed from the list is stopped at once, and a declaration that is new or changed is held until you accept it (`mesh7 upstream accept <name>`), with no restart and no effect on the other servers. See [Changing Upstreams](upstreams.md). CLI tools and OpenAPI specs are read at start and need a restart.
 
 ## Supervisor mode
 

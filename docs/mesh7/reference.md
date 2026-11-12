@@ -11,6 +11,8 @@ mesh7 [flags]                           # run proxy (HTTP or MCP mode)
 mesh7 serve [flags]                     # run as persistent daemon
 mesh7 discover [flags]                  # discover tools + generate policy
 mesh7 trace verify [--json] <file>...   # check the trace hash chain (oldest file first)
+mesh7 validate [--config <path>]        # load config and policies as the daemon would; exit 1 with the reason
+mesh7 help                              # the whole binary on one page
 mesh7 --version                         # print version
 ```
 
@@ -38,19 +40,28 @@ mesh7 --version                         # print version
 | `MESH_TRACE_KEY` | HMAC key for the trace hash chain; without it the chain is plain SHA-256 |
 | `MESH_AGENT_TOKEN` | In `--mcp` auto-proxy mode, a pre-issued JWT sent as `Authorization: Bearer <token>` to the daemon instead of the legacy `agent:<id>` form. Required when the daemon enforces JWT without `allow_legacy` |
 
-## `mesh` (approval CLI)
+## Operator commands
+
+They talk to a running mesh (`MESH_URL`) and are subcommands of `mesh7`. The separate `mesh` binary serves the same commands under its old name (`mesh approve <id>`), for scripts that call it.
 
 ```bash
-mesh pending                    # list pending approvals
-mesh show <id>                  # full details
-mesh approve <id>               # approve
-mesh approve <id> --grant 1h    # approve and open a temporal grant on the same tool
-mesh approve <id> --grant 30m --tools "filesystem.*"   # widen the grant explicitly
-mesh deny <id>                  # deny
-mesh watch                      # interactive poll + prompt: [a]pprove / [g]rant / [d]eny / [s]kip
-mesh halt --agent scout7 --reason "loops"   # emergency stop: --all, --agent <id> or --session <id>
-mesh halts                      # the stops in force
-mesh resume <id>                # lift a stop, restore the grants it revoked
+mesh7 pending                    # list pending approvals
+mesh7 show <id>                  # full details
+mesh7 approve <id>               # approve
+mesh7 approve <id> --grant 1h    # approve and open a temporal grant on the same tool
+mesh7 approve <id> --grant 30m --tools "filesystem.*"   # widen the grant explicitly
+mesh7 deny <id>                  # deny
+mesh7 watch                      # interactive poll + prompt: [a]pprove / [g]rant / [d]eny / [s]kip
+mesh7 halt --agent scout7 --reason "loops"   # emergency stop: --all, --agent <id> or --session <id>
+mesh7 halts                      # the stops in force
+mesh7 resume <id>                # lift a stop, restore the grants it revoked
+mesh7 upstream list              # upstream MCP servers: status, number of tools
+mesh7 upstream reload            # read mcp_servers again: removals applied, new or changed declarations held
+mesh7 upstream held              # the held declarations and what each would run
+mesh7 upstream accept <name>     # start a held declaration
+mesh7 upstream restart <name>    # close one upstream and connect it again as declared
+mesh7 pin list                   # upstream tools held back by pin_tools
+mesh7 pin accept <tool>...       # accept them by name, or --server <name> for all of one server
 ```
 
 `--grant <duration>` opens a grant that records the approval as its origin, so later calls it authorises trace back to this decision (`GET /traces/{id}/why`). Without `--tools` the grant covers the exact tool approved, never a glob. In `watch`, `[g]` approves and grants for `MESH_GRANT_DURATION`.
@@ -59,9 +70,9 @@ mesh resume <id>                # lift a stop, restore the grants it revoked
 |----------|---------|--------|
 | `MESH_URL` | `http://localhost:9090` | Mesh to talk to |
 | `MESH_GRANT_DURATION` | `1h` | Grant length used by `[g]` in `watch` |
-| `MESH_ADMIN_TOKEN` | | Sent by `halt`, `halts` and `resume` as `Authorization: Bearer` |
+| `MESH_ADMIN_TOKEN` | | Sent by `halt`, `halts`, `resume`, `upstream` and `pin` as `Authorization: Bearer` |
 
-The approval commands (`pending`, `show`, `approve`, `deny`, `watch`) send no `Authorization` header, so they reach the control plane only on loopback with no `admin_token` set. However, `halt`, `halts` and `resume` send `MESH_ADMIN_TOKEN` when it is set. Against a token-protected mesh, use the HTTP API with `Authorization: Bearer $MESH_ADMIN_TOKEN`.
+The approval commands (`pending`, `show`, `approve`, `deny`, `watch`) send no `Authorization` header, so they reach the control plane only on loopback with no `admin_token` set. However, `halt`, `halts`, `resume`, `upstream` and `pin` send `MESH_ADMIN_TOKEN` when it is set. Against a token-protected mesh, use the HTTP API with `Authorization: Bearer $MESH_ADMIN_TOKEN`.
 
 ---
 
@@ -75,7 +86,11 @@ The approval commands (`pending`, `show`, `approve`, `deny`, `watch`) send no `A
 | `POST` | `/mcp` | MCP Streamable HTTP transport (JSON-RPC) |
 | `DELETE` | `/mcp` | Terminate MCP HTTP session |
 | `GET` | `/tools` | List all registered tools, each with its `classification` (family, access, reasons) |
-| `GET` | `/mcp-servers` | List connected MCP servers |
+| `GET` | `/mcp-servers` | List upstream MCP servers with their status |
+| `POST` | `/mcp-servers/reload` | Read `mcp_servers` again from the config file: removals applied, new or changed declarations held; see [Changing Upstreams](upstreams.md) |
+| `GET` | `/mcp-servers/held` | Declarations awaiting acceptance, with what each would run (no env or header values) |
+| `POST` | `/mcp-servers/{name}/accept` | Start a held declaration, replacing the server of that name if one runs |
+| `POST` | `/mcp-servers/{name}/restart` | Close one upstream and connect it again as declared |
 | `GET` | `/traces` | Recent calls, most recent first (`?agent=...&tool=...&limit=100`, at most 1000); `?trace=<id>` returns every entry of one trace among the last 10,000 calls |
 | `GET` | `/traces/{id}/why` | Chain of authority of a call, oldest first (`?depth=10`, max 50) |
 | `GET` | `/traces/verify` | Verify the trace file's hash chain with the store's key; a break is still a `200` |
@@ -91,6 +106,9 @@ The approval commands (`pending`, `show`, `approve`, `deny`, `watch`) send no `A
 | `GET` | `/approvals/precedents` | mem7 precedents per tool and agent, and whether the next call would pass on them |
 | `POST` | `/approvals/precedents/forget` | Drop one tool + agent's decisions from mem7 (`{"tool", "agent"}`) |
 | `GET` | `/policies` | List all policies (sorted by specificity) |
+| `GET` | `/policies/files` | The files of `policy_dir`, each with the fingerprint of its content |
+| `GET` | `/policies/files/{name}` | One policy file as text, its fingerprint in `ETag` |
+| `PUT` | `/policies/files/{name}` | Replace an existing policy file: `If-Match` with the fingerprint read, previous version kept in `.bak`, whole set validated, restored on refusal, applied at once, traced as `mesh.policy_file_edit` |
 | `PUT` | `/policies/{agent}/tools/{tool}` | Set one tool's action for one agent in its policy file (`allow`, `deny`, `human_approval`, `inherit`); see [Tool Classification](tool-classification.md#changing-one-tools-action) |
 | `GET` | `/tools/decisions` | What the policy decides for every tool, for `?agent=<id>`, before any call |
 | `GET` | `/tools/pins` | Upstream tools held back by `pin_tools` (new or changed), with both descriptions |
@@ -102,7 +120,7 @@ The approval commands (`pending`, `show`, `approve`, `deny`, `watch`) send no `A
 | `POST` | `/halts` | Stop `{"scope": "all" \| "agent" \| "session", "target", "reason", "by"}`; see [Emergency stop](emergency-stop.md) |
 | `POST` | `/halts/{id}/resume` | Lift a stop and restore the grants it revoked |
 | `GET` | `/metrics` | Prometheus counters (mem7 decision writes) |
-| `GET` | `/health` | Health check and stats |
+| `GET` | `/health` | Health check and stats; `catalog` counts the changes of the tool catalogue caused by upstreams |
 | `GET` | `/version` | Version info |
 
 Data plane (never gated by `admin_token`): `/decide`, `/tool/{name}`, `/mcp`, `/tools`, `/mcp-servers`, `/health`, `/version`. Every other route is control plane: it requires `Authorization: Bearer <admin_token>`, or a loopback caller when no token is set. See [Control-plane auth](control-plane-auth.md).

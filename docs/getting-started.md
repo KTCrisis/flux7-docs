@@ -82,8 +82,8 @@ Restart Claude Code. The filesystem tools are there, now behind the policy.
   In another terminal:
 
     ```bash
-    mesh pending
-    mesh approve <id>
+    mesh7 pending
+    mesh7 approve <id>
     ```
 
     Claude retries the same call, and it goes through.

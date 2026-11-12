@@ -47,9 +47,9 @@ curl -s -X POST localhost:9090/decide -H "Content-Type: application/json" \
 A held call waits in the queue. Answer it from wherever someone is on duty:
 
 ```bash
-mesh watch                 # prompts for each pending call as it arrives
-mesh approve <id>          # or one at a time
-mesh deny <id>
+mesh7 watch                 # prompts for each pending call as it arrives
+mesh7 approve <id>          # or one at a time
+mesh7 deny <id>
 ```
 
 or from the approval page of [flux7-console](../console/index.md). A call
@@ -62,7 +62,7 @@ explicit to the most automatic:
 
 | | What it does | When |
 |---|---|---|
-| **Grant** | `mesh approve <id> --grant 1h` lets the same call through for an hour, and records your approval as its origin | a batch of similar calls, now |
+| **Grant** | `mesh7 approve <id> --grant 1h` lets the same call through for an hour, and records your approval as its origin | a batch of similar calls, now |
 | **Precedents** | with [flux7-memory](../mem7/index.md) connected, a read a human approved several times and never refused is approved on its own; writes always ask again | routine reads, over weeks |
 | **Supervisor** | [flux7-supervisor](../sup7/index.md) judges the pending call and escalates only when unsure | novel calls, at volume |
 
