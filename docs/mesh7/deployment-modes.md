@@ -381,5 +381,5 @@ curl -fsSL https://raw.githubusercontent.com/KTCrisis/flux7-mesh/main/install.sh
 
 `--service` writes `~/.config/systemd/user/mesh7.service`, running `mesh7 serve --config ~/.config/mesh7/config.yaml` (a starter config that denies everything is written if none exists; `--config PATH` picks another), and starts it. Run `loginctl enable-linger $USER` to keep it up after logout. Where the systemd user manager is unavailable, as on some WSL setups, `--system` writes `/etc/systemd/system/mesh7.service` with `User=` set to you, through sudo. The unit is also in the repository and release archives: `contrib/systemd/mesh7.service`.
 
-A service has no terminal: keep `approval.channel: queue` (the starter config sets it) and answer approvals with `mesh approve <id>` or the console. Clients relay to the daemon with `mesh7 --mcp --config <same file>`; a client with another config on the same port is refused.
+A service has no terminal: keep `approval.channel: queue` (the starter config sets it) and answer approvals with `mesh7 approve <id>` or the console. Clients relay to the daemon with `mesh7 --mcp --config <same file>`; a client with another config on the same port is refused.
 

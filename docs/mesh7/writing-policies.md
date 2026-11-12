@@ -25,6 +25,8 @@ policies:
 | `deny` | Tool call rejected, 403 returned |
 | `human_approval` | Tool call queued, waits for human/supervisor |
 
+These are the only three actions. A rule with any other word, a misspelling included, makes the file invalid: mesh7 refuses to load it and keeps the policies that run. `mesh7 validate --config config.yaml` checks a config and its policy files before you save or deploy them.
+
 ### First match wins
 
 Rules are evaluated top to bottom. The first rule whose `tools` pattern matches is applied. Put specific rules before general ones:

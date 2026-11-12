@@ -216,7 +216,7 @@ POST /grants
 }
 ```
 
-`agent`, `tools` and `duration` are required; `approval_id` and `trace_id` are optional and recorded as the grant's origin. `mesh approve <id> --grant 1h` does the same from the CLI.
+`agent`, `tools` and `duration` are required; `approval_id` and `trace_id` are optional and recorded as the grant's origin. `mesh7 approve <id> --grant 1h` does the same from the CLI.
 
 ## Over MCP
 
