@@ -80,6 +80,17 @@ agent could approve *its own* pending request. It was the same class of bug, thr
 another door to the same room. The lesson: when you guard one privileged primitive, look for
 its twin. Both are now gated identically.
 
+**A third door: the agent's own shell.** Found in use, not by audit (November
+2026): with no admin token, the control plane only checked for loopback, so an
+agent with a shell on the mesh7 host could resolve its own held call with one
+HTTP request, and the approval message named the route. `approved_by` recorded
+whatever the caller declared. Fixed with `auth.admin_scope: writes`: every
+control-plane write needs the token, reads stay open to loopback, and the
+operator CLI no longer finds the token on its own. Two limits are stated rather
+than hidden: agents running as the same Unix user can still read a token file
+they are not kept from, and any relay that holds the token re-opens the door
+unless it authenticates its callers. See [Control Plane Auth](control-plane-auth.md#agents-on-the-same-host).
+
 **Identity spoofing past JWT.** The legacy `Bearer agent:<name>` form was checked
 *before* JWT validation, so it worked even with JWT configured. Hence the
 cryptographic check was decorative. Fixed: with JWT on, plaintext identity claims
