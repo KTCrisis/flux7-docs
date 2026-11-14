@@ -293,6 +293,8 @@ Keep the following in mind:
 
 - **Lifetime still belongs to session 1.** Quit it and session 2's shuttle reports `proxy: daemon unreachable`. Run `mesh7 serve` when you want the mesh to outlive every client.
 - **Both sessions default to the same identity.** `--mcp-agent` defaults to `claude`, so unless you give each session a distinct value, policies and traces cannot tell them apart.
+- **The shuttle names its conversation.** It sends `X-Session-Id` from `MESH7_SESSION_LABEL`, else from `CLAUDE_CODE_SESSION_ID`, which Claude Code puts in the environment of its MCP servers. The daemon records it in each trace as `client_session`, beside the `session_id` it mints (which still routes requests and receives session halts), so a reader can join mesh7's traces to the client's transcript. The label is declared by the client, not proven. A `/clear` in Claude Code starts a new session without restarting the shuttle: the label then names the session the shuttle started with.
+- **Requests run in parallel once the session exists.** Until `initialize` has minted the session, the shuttle relays one line at a time; after that, each request goes on its own, up to 8 at once (`MESH7_BRIDGE_PARALLEL`), and answers return in any order, matched by their JSON-RPC id. Before this, one slow call (a local model taking 35 s) held every other call of the session and its sub-agents. Claude Code itself still sends the MCP calls of one assistant turn one after the other.
 
 **Detection:**
 

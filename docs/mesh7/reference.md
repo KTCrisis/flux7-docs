@@ -36,7 +36,10 @@ mesh7 --version                         # print version
 
 | Variable | Effect |
 |----------|--------|
-| `MESH_ADMIN_TOKEN` | Bearer token for the control plane (overrides `auth.admin_token`) |
+| `MESH_ADMIN_TOKEN` | Bearer token for the control plane (overrides `auth.admin_token`); also sent by the operator commands |
+| `MESH_ADMIN_TOKEN_FILE` | Operator commands: file to read the token from. Never looked up by default, so the CLI cannot fetch the token for an agent that runs it |
+| `MESH7_SESSION_LABEL` | `--mcp` shuttle: the conversation label sent as `X-Session-Id` and recorded in traces as `client_session` (default: `CLAUDE_CODE_SESSION_ID`) |
+| `MESH7_BRIDGE_PARALLEL` | `--mcp` shuttle: requests kept in flight to the daemon once the session exists (default 8) |
 | `MESH_TRACE_KEY` | HMAC key for the trace hash chain; without it the chain is plain SHA-256 |
 | `MESH_AGENT_TOKEN` | In `--mcp` auto-proxy mode, a pre-issued JWT sent as `Authorization: Bearer <token>` to the daemon instead of the legacy `agent:<id>` form. Required when the daemon enforces JWT without `allow_legacy` |
 

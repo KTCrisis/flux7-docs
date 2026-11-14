@@ -260,6 +260,13 @@ auth:
   # When empty, they are restricted to loopback callers only.
   # MESH_ADMIN_TOKEN env overrides this value.
   admin_token: "a-long-random-secret"
+  # Or read it from a file (first line); a missing or empty file stops mesh7
+  # at start. Precedence: MESH_ADMIN_TOKEN, admin_token, admin_token_file.
+  # admin_token_file: /etc/mesh7/admin.token
+  # What the token guards: all (default) or writes (POST, PUT, DELETE only;
+  # loopback reads stay open). writes keeps local agents from settling their
+  # own approvals while a local watcher still reads decisions.
+  # admin_scope: writes
 
   # Data plane: validate agent identity via JWT against an external IdP.
   jwt:
@@ -278,6 +285,8 @@ auth:
 | Setting | Guards | Default behavior when unset |
 |---------|--------|------------------------------|
 | `admin_token` | Control plane: a caller here can mint grants and resolve approvals, overriding what policies enforce | Loopback-only |
+| `admin_token_file` | The same secret, read from a file instead of the YAML | (none) |
+| `admin_scope` | `all`: the token guards every control-plane call; `writes`: only calls that change something, loopback reads stay open | `all` |
 | `jwt` | Data-plane identity: cryptographic agent id instead of the spoofable `agent:<id>` header. With `user_claim` set, a delegation-shaped token also carries the human the agent acts for, recorded on every trace (`user_id`) and OTel span (`enduser.id`) | Plaintext identity accepted |
 | `require_authentication` | Anonymous data-plane access: `POST /tool/*`, `POST /decide`, `POST`/`DELETE /mcp`, and `/tools`, `/mcp-servers` enumeration all return `401` without a credential | Anonymous allowed, governed by policy (fails closed) |
 
