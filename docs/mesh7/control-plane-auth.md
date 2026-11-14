@@ -54,6 +54,10 @@ Precedence: `MESH_ADMIN_TOKEN` in the environment, then `admin_token`, then
   something (`POST`, `PUT`, `DELETE`: approve, deny, policies, grants, halts,
   pins, upstreams) needs the token; reads (`GET`, `HEAD`) stay open to loopback
   callers only, so a local watcher can follow decisions without holding it.
+  One write is an exception: engaging the emergency stop (`POST /halts`) stays
+  open to loopback, because a stop typed in a hurry must not meet a `401`.
+  Resuming (`POST /halts/{id}/resume`) needs the token, so a stopped agent
+  cannot restart itself.
 - **`admin_token` unset**: the control plane accepts **loopback callers only**
   (`127.0.0.1`, `::1`). Remote requests return `401`. This makes the
   localhost-only posture explicit rather than silently exposing the governance
