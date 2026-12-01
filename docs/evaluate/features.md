@@ -52,7 +52,7 @@ v0.9.0 · Go · [overview](../mem7/index.md)
 
 ## flux7-supervisor: automated evaluation
 
-v0.1.0 · Python · [overview](../sup7/index.md) · install from GitHub, not on PyPI
+v0.1.0 · Python · [overview](../sup7/index.md) · `pip install flux7-supervisor`
 
 | Capability | State | Details |
 |---|---|---|

@@ -28,9 +28,9 @@ policy: human_approval  ──►  rules + LLM evaluate    ──►  only ambig
 Install and run:
 
 ```bash
-pip install "git+https://github.com/KTCrisis/flux7-supervisor"
+pip install flux7-supervisor   # or: uv tool install flux7-supervisor
 # with the Anthropic provider
-pip install "flux7-supervisor[anthropic] @ git+https://github.com/KTCrisis/flux7-supervisor"
+pip install "flux7-supervisor[anthropic]"
 
 sup7 -c sup7.yaml status   # check mesh and memory connectivity
 sup7 -c sup7.yaml start    # start the poll loop
@@ -155,7 +155,7 @@ While paused through the admin API, the loop does not poll: approvals stay pendi
 - **v0.1.0**: 4 providers (Ollama, Anthropic, Jev, Claude Code) and a provider chain with circuit breaker, rule engine, HTTP admin API with file editing and evaluation runs, question sets in YAML, `sup7 bench replay`, systemd unit, 176 tests
 - **Jev in production** since 2026-09-29, first in the chain; since 2026-09-30 the fallback asks the same questions to `nimble` on a local Ollama (System One API) instead of free text, so that a Jev outage loses the provider but keeps the method
 - **Claude Code callback**: MCP tools defined but the MCP server is not started yet
-- **Install**: from the GitHub repository, not on PyPI
+- **Install**: `flux7-supervisor` on PyPI
 - **SDKs**: consumes `mesh7` (AgentMesh) and `mem7` (Mem7) Python SDKs
 - **Extracted** from flux7-console backend, now standalone
 

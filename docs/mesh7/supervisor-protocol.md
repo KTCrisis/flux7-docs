@@ -438,7 +438,7 @@ The reference implementation is [flux7-supervisor (sup7)](../sup7/index.md). It 
 ### Quick start
 
 ```bash
-pip install "git+https://github.com/KTCrisis/flux7-supervisor"
+pip install flux7-supervisor
 sup7 -c sup7.yaml start
 ```
 

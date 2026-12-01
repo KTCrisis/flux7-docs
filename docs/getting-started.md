@@ -139,7 +139,7 @@ never refused, stops being asked. [flux7-memory](mem7/index.md) ·
 ### flux7-supervisor: automated evaluation
 
 ```bash
-pip install "git+https://github.com/KTCrisis/flux7-supervisor"
+pip install flux7-supervisor   # or: uv tool install flux7-supervisor
 sup7 -c sup7.yaml start
 ```
 

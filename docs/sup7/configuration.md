@@ -153,7 +153,7 @@ evaluator:
   model: claude-sonnet-4-6
 ```
 
-Requires `ANTHROPIC_API_KEY` environment variable. Install with `pip install "flux7-supervisor[anthropic] @ git+https://github.com/KTCrisis/flux7-supervisor"`.
+Requires `ANTHROPIC_API_KEY` environment variable. Install with `pip install "flux7-supervisor[anthropic]"`.
 
 ### Jev (TypeSafe AI)
 
