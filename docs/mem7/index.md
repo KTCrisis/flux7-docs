@@ -16,14 +16,16 @@ These are governance problems rather than retrieval problems.
 ## Quick start
 
 ```bash
-go install github.com/KTCrisis/flux7-memory/cmd/mem7@latest
+curl -fsSL https://raw.githubusercontent.com/KTCrisis/flux7-memory/main/install.sh | sh
 
-# Daemon mode (shared across clients)
-MEM7_TOKEN=mem7_secret123 mem7 serve --listen :9070
+# Daemon mode (shared across clients), on 127.0.0.1:9070
+MEM7_TOKEN=mem7_secret123 mem7 serve
 
 # Or stdio mode (MCP client spawns the binary)
 mem7
 ```
+
+The install script takes `--service` or `--system` to run the daemon under systemd. With Go, `go install github.com/KTCrisis/flux7-memory/cmd/mem7@latest` works too. Windows binaries are on the [releases page](https://github.com/KTCrisis/flux7-memory/releases).
 
 ```python
 from mem7 import Mem7
