@@ -124,9 +124,12 @@ Each is a separate install, and each works without the others.
 ### flux7-memory: precedents and agent memory
 
 ```bash
-go install github.com/KTCrisis/flux7-memory/cmd/mem7@latest
-MEM7_TOKEN=change-me mem7 serve --listen :9070
+curl -fsSL https://raw.githubusercontent.com/KTCrisis/flux7-memory/main/install.sh | sh
+MEM7_TOKEN=change-me mem7 serve
 ```
+
+The script installs the binary of the latest release; no Go needed. The
+daemon listens on `127.0.0.1:9070`, this machine only.
 
 On its own, it is a memory server for any MCP client. Declared in the mesh
 config, it also remembers human approvals: a read you approved three times,

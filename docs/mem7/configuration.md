@@ -5,7 +5,7 @@
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `MEM7_DIR` | `~/.mem7` | Data directory (hosts `workspace/` and `index.db`) |
-| `MEM7_LISTEN` | `:9070` | HTTP bind address in `serve` mode. In stdio mode, the address probed for a running daemon to auto-proxy to (`localhost:9070`) |
+| `MEM7_LISTEN` | `127.0.0.1:9070` | HTTP bind address in `serve` mode (`:9070` before v0.9.2). In stdio mode, the address probed for a running daemon to auto-proxy to (`localhost:9070`) |
 | `MEM7_TOKEN` | *(empty)* | Bearer token for `/rpc`, `/mcp`, `/sse` and `/memory/*`; also what lets a request speak for an agent |
 | `MEM7_SCOPES` | *(empty)* | JSON file of read scopes per agent; empty = reads not scoped |
 | `MEM7_CHAIN_KEY` | *(empty)* | Key of the workspace's hash chain (HMAC-SHA256); empty = SHA-256 |
@@ -21,8 +21,10 @@
 Flags on `mem7 serve` mirror `MEM7_LISTEN` and `MEM7_TOKEN`:
 
 ```bash
-mem7 serve --listen :9070 --token mem7_secret123
+mem7 serve --listen 127.0.0.1:9070 --token mem7_secret123
 ```
+
+The daemon stays on this machine by default. To serve other hosts, pass `--listen :9070` and set a token: without one, anyone who can reach the port reads and writes the memory, and mem7 says so at start. The Docker image sets `MEM7_LISTEN=:9070`.
 
 Maintenance commands:
 
@@ -44,7 +46,7 @@ When enabled, `memory_store` computes and persists an embedding alongside each e
 ```bash
 MEM7_EMBED_URL=http://localhost:11434 \
 MEM7_EMBED_MODEL=nomic-embed-text \
-  mem7 serve --listen :9070
+  mem7 serve
 ```
 
 ### With OpenAI API
@@ -54,7 +56,7 @@ MEM7_EMBED_URL=https://api.openai.com \
 MEM7_EMBED_MODEL=text-embedding-3-small \
 MEM7_EMBED_PROVIDER=openai \
 MEM7_EMBED_KEY=sk-... \
-  mem7 serve --listen :9070
+  mem7 serve
 ```
 
 ### With any OpenAI-compatible endpoint
@@ -65,7 +67,7 @@ vLLM, LiteLLM, Azure OpenAI, etc.:
 MEM7_EMBED_URL=http://localhost:8000 \
 MEM7_EMBED_MODEL=BAAI/bge-small-en-v1.5 \
 MEM7_EMBED_PROVIDER=openai \
-  mem7 serve --listen :9070
+  mem7 serve
 ```
 
 ## LLM reranking
@@ -76,7 +78,7 @@ Reranking is opt-in, with or without embeddings. It over-fetches 3x candidates (
 MEM7_EMBED_URL=http://localhost:11434 \
 MEM7_RERANK_URL=http://localhost:11434 \
 MEM7_RERANK_MODEL=gemma4:e4b \
-  mem7 serve --listen :9070
+  mem7 serve
 ```
 
 ## Workspace layout
