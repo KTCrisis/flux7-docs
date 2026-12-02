@@ -81,6 +81,8 @@ nav:
     - Overview: console/index.md
     - System Design: console/system-design.md
 
+copyright: Designed and maintained by <a href="https://velens.io/en/">Velens</a>
+
 extra:
   social:
     - icon: fontawesome/brands/github
