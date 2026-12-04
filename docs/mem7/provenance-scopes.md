@@ -33,6 +33,8 @@ seals: HMAC-SHA256 with MEM7_CHAIN_KEY
 chain holds
 ```
 
+`mem7 verify` exits 0 when the chain holds, 1 when it is broken, and 2 when it could not be checked because the chain is sealed with a key and none was given (v0.9.3). In that last case it prints `NOT CHECKED`, never `BROKEN`. A daemon under systemd keeps the key in its environment file, so load that file before checking by hand: `set -a; . <EnvironmentFile>; set +a; mem7 verify`.
+
 With `MEM7_CHAIN_KEY` the seal is an HMAC-SHA256: editing the workspace without the key leaves a break no one can reseal. Without it, a plain SHA-256 catches accidents and careless edits but does not catch a forger. The key changes only through `mem7 rekey` (below). Changed in the environment alone, it breaks the chain at the next entry. Entries written before the chain existed are counted but not checked, because the chain starts at the first sealed entry. The workspace stays plain markdown that you can read and edit by hand. However, such an edit now shows in the chain.
 
 ### Rotating the key
