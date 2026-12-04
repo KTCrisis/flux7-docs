@@ -121,6 +121,8 @@ agent security work:
 > Control plane → loopback-only by default, `admin_token` to open it.
 > Identity → JWT-strict by default, `allow_legacy` to relax it.
 > Transport → plaintext with a warning by default, `tls.cert_file` to encrypt.
+> Listen address → every interface with a warning by default, `host: 127.0.0.1`
+> to stay on the machine (v0.24.0).
 > Data plane → anonymous-allowed (policy-governed) by default,
 > `require_authentication` to lock it.
 

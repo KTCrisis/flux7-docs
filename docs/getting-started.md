@@ -39,6 +39,7 @@ mesh7 --version
 ## 2. Write a policy
 
 ```yaml title="config.yaml"
+host: 127.0.0.1          # only this machine reaches the mesh (v0.24.0)
 trace_file: traces.jsonl
 
 mcp_servers:
