@@ -311,6 +311,7 @@ Details: [Tool Classification](tool-classification.md#pinning-the-catalogue).
 
 ```yaml
 port: 9090                                   # HTTP port (default 9090)
+host: 127.0.0.1                              # address to bind; without it, every interface (v0.24.0)
 storage_path: state.db                       # SQLite durable state (approvals, grants survive restarts)
 trace_file: traces.jsonl                     # JSONL persistence, hash-chained (MESH_TRACE_KEY → HMAC)
 otel_endpoint: /path/to/traces-otel.jsonl    # or "stdout" or "http://localhost:4318"
@@ -327,6 +328,8 @@ tls:                                         # optional in-binary TLS, both fiel
   cert_file: /etc/mesh7/tls.crt
   key_file: /etc/mesh7/tls.key
 ```
+
+`host` is the address the daemon binds to (v0.24.0). Left out, mesh7 listens on every network interface, as it always has, and says so with a warning at start. Set `127.0.0.1` (or `::1`, `localhost`) on a workstation or a laptop: the port is then reachable from the machine itself and nowhere else, whatever network it joins. Set `0.0.0.0` to state that listening everywhere is intended, for a container or a sidecar; the warning goes away. A value that is not an IP address or `localhost` stops the daemon, and `mesh7 validate` reports it. A release before v0.24.0 ignores the key without a word: check with `ss -ltn | grep 9090`, which shows `127.0.0.1:9090` when the setting is in force. `mesh7 --mcp` and the operator commands look for the daemon on `localhost`, so a `host` that is neither empty nor a loopback address needs `MESH_URL` pointed at it.
 
 `approval.channel` routes `human_approval` for MCP tool calls: `queue` always enqueues (daemons, supervisor setups), `tty` requires the interactive `/dev/tty` prompt and denies when none is available, `tty-fallback` tries the prompt and falls back to the queue. Any other value is a config error. REST calls (`POST /tool/*`) always use the queue.
 
