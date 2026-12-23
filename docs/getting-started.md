@@ -73,8 +73,10 @@ To start from your own servers instead, `mesh7 discover --config config.yaml
 ## 3. Put it in front of Claude Code
 
 ```bash
-claude mcp add mesh7 -- mesh7 --mcp --config config.yaml
+claude mcp add --scope user mesh7 -- mesh7 --mcp --config "$PWD/config.yaml" --mcp-agent claude
 ```
+
+Antigravity CLI connects the same way: [Connect Claude Code and Antigravity](guides/connect-clients.md).
 
 Restart Claude Code. The filesystem tools are there, now behind the policy.
 

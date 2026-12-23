@@ -16,7 +16,7 @@ Move each MCP server from Claude Code's config into `config.yaml` under
 `mcp_servers`, then register the mesh as Claude Code's only server:
 
 ```bash
-claude mcp add mesh7 -- mesh7 --mcp --config config.yaml
+claude mcp add --scope user mesh7 -- mesh7 --mcp --config "$PWD/config.yaml" --mcp-agent claude
 ```
 
 For a mesh that outlives your sessions, run it as a service
