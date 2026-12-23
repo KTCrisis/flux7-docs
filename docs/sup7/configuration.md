@@ -103,7 +103,7 @@ Conditions follow the format `<field> <operator> <value>`:
 | `not_equals` / `!=` | `tool != filesystem.delete` | not equal |
 | `starts_with` | `params.path starts_with /home` | string prefix |
 
-Special value `project_dir` checks against all entries in `project_dirs`. The path is normalised first (`..` resolved, `~` expanded) and must be a project dir or continue with a separator: `<project>/../.bashrc` and a sibling `<project>-backup/x` do not match, and a relative path never does.
+Special value `project_dir` checks against all entries in `project_dirs`. The path is resolved first (`..`, `~` and, since 0.1.1, symbolic links on both sides: a link is judged by where it leads) and must be a project dir or continue with a separator: `<project>/../.bashrc` and a sibling `<project>-backup/x` do not match, and a relative path never does.
 
 ```yaml
 - name: project-writes
