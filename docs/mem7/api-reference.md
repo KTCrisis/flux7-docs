@@ -2,7 +2,7 @@
 
 ## MCP tools
 
-flux7-memory exposes 7 MCP tools, available over stdio, HTTP JSON-RPC, and MCP SSE.
+flux7-memory exposes 7 MCP tools, available over stdio, HTTP JSON-RPC, and MCP Streamable HTTP.
 
 ### memory_store
 
@@ -153,7 +153,7 @@ curl -s -X POST http://localhost:9070/rpc \
 ```
       Claude Code / flux7-mesh / Python SDK
                     │
-          MCP stdio ┴ HTTP JSON-RPC ┴ MCP SSE
+    MCP stdio ┴ HTTP JSON-RPC ┴ MCP Streamable HTTP
                     │
               ┌─────▼─────┐
               │ Dispatcher │   ← MCP protocol layer

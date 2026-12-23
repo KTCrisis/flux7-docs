@@ -128,4 +128,4 @@ mcp_servers:
 
 flux7-mesh discovers the tools via `tools/list`. Grants and policies apply as usual.
 
-To share memory across machines, run `mem7 serve` on one host and connect via SSE or HTTP JSON-RPC.
+To share memory across machines, run `mem7 serve` on one host and connect via MCP Streamable HTTP (`/mcp`) or HTTP JSON-RPC (`/rpc`).
