@@ -114,7 +114,7 @@ flux7-memory access from Platform, Console, and Managed Agents goes through flux
 curl -fsSL https://raw.githubusercontent.com/KTCrisis/flux7-mesh/main/install.sh | sh
 
 # Add to Claude Code
-claude mcp add mesh7 -- mesh7 --mcp --config config.yaml
+claude mcp add --scope user mesh7 -- mesh7 --mcp --config "$PWD/config.yaml" --mcp-agent claude
 
 # Or run standalone
 mesh7 --config config.yaml

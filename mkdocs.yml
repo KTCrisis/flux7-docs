@@ -42,6 +42,7 @@ nav:
   - How it works: how-it-works.md
   - Getting Started: getting-started.md
   - Guides:
+    - Connect Claude Code and Antigravity: guides/connect-clients.md
     - Govern Claude Code: guides/claude-code.md
     - Hold risky calls for a human: guides/risky-calls.md
     - Behind Keycloak and Kong: guides/keycloak-kong.md
