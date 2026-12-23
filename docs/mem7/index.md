@@ -43,7 +43,7 @@ for mem in m.context("deployment approval", limit=5):
 - **8 MCP tools**: `store`, `recall`, `search`, `context`, `get`, `list`, `forget`, `history`
 - **Hybrid search**: BM25 + dense cosine + LLM reranking (71% LoCoMo benchmark)
 - **Markdown source of truth**: SQLite index is rebuildable via `mem7 rescan`
-- **Three transports**: MCP stdio, HTTP JSON-RPC, MCP SSE (daemon mode)
+- **Three transports**: MCP stdio, HTTP JSON-RPC, MCP Streamable HTTP (daemon mode)
 - **Auto-proxy**: stdio mode detects a running daemon and proxies transparently
 - **Provider-agnostic**: works with Ollama, OpenAI, or any compatible embedding API
 - **Python SDK**: `pip install flux7-memory`, structured `Memory` objects rather than raw text
