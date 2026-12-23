@@ -5,8 +5,8 @@ queue, and a policy for each client. Three steps: run the mesh, write a policy
 per client, register the mesh in each one.
 
 !!! note "Version"
-    Antigravity needs a mesh7 later than v0.24.0. Up to that version, tools
-    were listed with a dot in their name, and Antigravity drops those.
+    Antigravity needs mesh7 v0.25.0 or later. Before that, tools were
+    listed with a dot in their name, and Antigravity drops those.
 
 ## 1. Run the mesh once, for everybody
 
@@ -120,6 +120,6 @@ clients of one user, not hostile ones. For a proven identity, use
 
 | Symptom | Cause |
 |---|---|
-| Antigravity connects but has no tools; its log says `violates` | mesh7 v0.24.0 or older, or `agy` not restarted since the upgrade |
+| Antigravity connects but has no tools; its log says `violates` | mesh7 older than v0.25.0, or `agy` not restarted since the upgrade |
 | The upgrade seems to have no effect | the service runs another copy of the binary: compare `type -a mesh7` with the service's path |
 | Tools are listed but refused | no rule for this agent; `hide_denied_tools: true` stops listing them |
